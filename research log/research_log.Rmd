@@ -1,0 +1,20 @@
+---
+title: "Research Log"
+author: "Michael Doerfler"
+date: "2026-05-17"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# May 2026
+
+## May 16th
+
++ Began working seriously on non-targeted carry-over for CRISP.  I am assuming that we have misclassification.  See the notes folder for more details.
+
++ Began work on simulations.  The first thing we need to do in the simulation studies is verify whether the proposed model for population 2 is identifiable.  We will first try to empirically determine whether this is the case, and then try to justify this theoretically.
+
++ What I like about the proposed approach is that it does not assume population-level parameters carry over.  Rather, it assumes that certain relationships between streams are the same for the two populations.  While this means we have to make some rather strict assumptions, the presence of the anchor stream in the first population allows us to at least test whether these assumptions are reasonable.
