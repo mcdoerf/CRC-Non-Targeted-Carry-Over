@@ -47,11 +47,19 @@ neg_log_lik <- function(par, data){
 ##Next, we define some permuatation functions that will allow us to fit each of the different models.
 
 permute_label <- function(label, rule_vec) {
+  # Remove the 'p' and split into individual characters
   chars <- strsplit(sub("^p", "", label), "")[[1]]
-  paste0("p", paste(chars[rule_vec], collapse = ""))
+  
+  # Create an empty vector of the same length to hold the new order
+  new_chars <- vector("character", length(chars))
+  
+  # Place each character into the position specified by rule_vec
+  new_chars[rule_vec] <- chars
+  
+  # Paste it all back together
+  paste0("p", paste(new_chars, collapse = ""))
 }
 
-permute_label("p1101", c(3,1,2,4))
 
 
 permute_dataset <- function(df, rule) {
